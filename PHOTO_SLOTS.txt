@@ -1,0 +1,64 @@
+HOUSE OF WAGHA — IMAGE & PRODUCT REFERENCE
+============================================
+All uploaded photos are now live on the website. This document explains how
+images map to products and where to add new ones.
+
+------------------------------------------------------------
+CATEGORIES (3)
+------------------------------------------------------------
+1. Swaminarayan Poshak      -> assets/images/swaminarayan/
+2. Hanuman Dada Poshak      -> assets/images/ghanshyam/   (folder kept for history)
+3. Mukut                     -> assets/images/mukut/
+
+The category name "Ghanshyam Maharaj Poshak" was renamed to
+"Hanuman Dada Poshak" per business request. The image folder
+`assets/images/ghanshyam/` is unchanged to avoid moving files.
+
+------------------------------------------------------------
+LIVE PRODUCTS (33 total = 30 numbered + 3 category heroes)
+------------------------------------------------------------
+Each product is defined in products.js (window.HOW.PRODUCTS).
+Image paths use the EXACT file extension of the uploaded file
+(.jpg / .jpeg / .png) so nothing 404s.
+
+SWAMINARAYAN (11):
+  sw-01.jpeg  sw-02.jpeg  sw-03.jpeg  sw-04.jpeg
+  sw-05.png   sw-06.png   sw-07.png   sw-08.jpeg
+  sw-09.jpeg  sw-10.jpeg  swaminarayan-poshak.jpg (hero)
+
+HANUMAN DADA (11):
+  gh-01.png  gh-02.png  gh-03.png  gh-04.png
+  gh-05.png  gh-06.png  gh-07.png  gh-08.jpeg
+  gh-09.jpg  gh-10.jpg  ghanshyam-maharaj-poshak.jpg (hero)
+
+MUKUT (11):
+  mk-01.jpeg  mk-02.jpeg  mk-03.jpeg  mk-04.jpeg
+  mk-05.jpeg  mk-06.jpeg  mk-07.jpeg  mk-08.jpeg
+  mk-09.jpg   mk-10.jpg   mukut.jpg (hero)
+
+------------------------------------------------------------
+HOW TO ADD A NEW PRODUCT
+------------------------------------------------------------
+1. Drop the image into the correct folder.
+2. Open products.js and add an object to the PRODUCTS array:
+
+   {
+     id: 'sw-11',
+     name: 'Your Poshak Name',
+     category: 'swaminarayan-poshak',   // or hanuman-dada-poshak / mukut
+     image: 'assets/images/swaminarayan/sw-11.jpg',
+     description: '...',
+     material: '...',
+     care: '...'
+   }
+
+No build step required — the site reads products.js at runtime.
+
+------------------------------------------------------------
+TIPS
+------------------------------------------------------------
+- Use portrait 4:5 ratio (e.g. 800 x 1000 px) for best fit.
+- Keep each file under ~200 KB for fast loading.
+- After adding, refresh the browser to see changes.
+- For multiple photos per product, add a "gallery" array in products.js
+  (see products.js comments) and name extra files like sw-01-b.jpg.

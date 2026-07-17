@@ -1,0 +1,107 @@
+/* ==========================================================================
+   HOUSE OF WAGHA — Responsive Stylesheet
+   --------------------------------------------------------------------------
+   Mobile-first breakpoints. Core (mobile) styles live in style.css.
+   This file progressively enhances layout for larger viewports.
+   Targets: 320, 375, 390, 414, 768, 1024, 1440, 1920
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   >= 480px (large phones / small landscape)
+   -------------------------------------------------------------------------- */
+@media (min-width: 480px) {
+  .container { padding-inline: var(--space-md); }
+  .stats { gap: var(--space-lg); }
+  .masonry { column-count: 2; }
+}
+
+/* --------------------------------------------------------------------------
+   >= 600px (tablets portrait)
+   -------------------------------------------------------------------------- */
+@media (min-width: 600px) {
+  .category-grid { grid-template-columns: repeat(2, 1fr); }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .values-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer__grid { grid-template-columns: repeat(2, 1fr); }
+  .stats { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* --------------------------------------------------------------------------
+   >= 768px (tablets)
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  :root { --nav-height: 80px; }
+  .section { padding-block: var(--space-xl); }
+  .split { grid-template-columns: 1fr 1fr; }
+  .contact-grid { grid-template-columns: 1fr 1fr; }
+  .pd-layout { grid-template-columns: 1.1fr 1fr; align-items: start; }
+  .masonry { column-count: 3; }
+  .footer__grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+  .category-grid { grid-template-columns: repeat(3, 1fr); }
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* --------------------------------------------------------------------------
+   >= 1024px (small laptops / desktop)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .container { padding-inline: var(--space-lg); }
+  .product-grid { grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); }
+  .category-grid { gap: var(--space-lg); }
+  .values-grid { grid-template-columns: repeat(3, 1fr); }
+  .hero__desc { font-size: 1.1rem; }
+  .pd-layout { gap: var(--space-xl); }
+}
+
+/* --------------------------------------------------------------------------
+   >= 1280px (desktop)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1280px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* --------------------------------------------------------------------------
+   >= 1440px (large desktop)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1440px) {
+  :root { --container: 1360px; }
+  .section { padding-block: var(--space-2xl); }
+}
+
+/* --------------------------------------------------------------------------
+   >= 1920px (ultra-wide)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1920px) {
+  :root { --container: 1600px; }
+}
+
+/* --------------------------------------------------------------------------
+   MOBILE NAV (<= 860px) — show hamburger, hide desktop links
+   -------------------------------------------------------------------------- */
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+}
+
+/* --------------------------------------------------------------------------
+   SMALL PHONE TWEAKS (<= 360px) — prevent overflow, tighten spacing
+   -------------------------------------------------------------------------- */
+@media (max-width: 360px) {
+  .brand { font-size: 1rem; letter-spacing: 0.12em; }
+  .hero__actions { flex-direction: column; }
+  .hero__actions .btn { width: 100%; }
+  .btn { padding: 0.85rem 1.4rem; font-size: 0.75rem; }
+  .pd-thumb { width: 64px; height: 64px; }
+}
+
+/* --------------------------------------------------------------------------
+   TOUCH TARGET SAFETY — ensure minimum 44px tap areas on mobile
+   -------------------------------------------------------------------------- */
+@media (hover: none) and (pointer: coarse) {
+  .nav-links a, .mobile-menu a, .btn, .theme-toggle, .hamburger { min-height: 44px; }
+  .pd-thumb { width: 72px; height: 72px; }
+}
+
+/* --------------------------------------------------------------------------
+   REDUCED MOTION already handled in style.css
+   -------------------------------------------------------------------------- */
